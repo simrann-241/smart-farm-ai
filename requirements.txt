@@ -1,0 +1,41 @@
+# ── Deep Learning ──────────────────────────────────────────────
+# NOTE: Requires Python 3.11 or 3.12 (not 3.13/3.14)
+# Create env first: conda create -n smartfarm python=3.11 -y
+tensorflow
+keras
+
+torch
+torchvision
+torchaudio
+
+# ── Object Detection ───────────────────────────────────────────
+ultralytics              # YOLOv8
+
+# ── NLP / Speech ───────────────────────────────────────────────
+transformers             # HuggingFace (DistilBERT, Whisper, etc.)
+openai-whisper           # Speech-to-Text
+
+# ── Web & Vision ───────────────────────────────────────────────
+flask
+opencv-python
+
+# ── Data & Viz ─────────────────────────────────────────────────
+matplotlib
+seaborn
+scikit-learn
+pandas
+numpy
+
+# ── Text-to-Speech ─────────────────────────────────────────────
+gTTS
+
+# ── Jupyter ────────────────────────────────────────────────────
+jupyter
+notebook
+ipykernel
+
+# ── Utilities ──────────────────────────────────────────────────
+requests                 # NASA POWER API calls
+joblib                   # Saving scalers
+tqdm
+Pillow

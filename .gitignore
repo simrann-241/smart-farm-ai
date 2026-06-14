@@ -1,0 +1,50 @@
+﻿# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python caching
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Large binaries / dependencies
+ffmpeg-2026-04-09-git-d3d0b7a5ee-full_build/
+ffmpeg_temp/
+ffmpeg.zip
+app/ffmpeg.exe
+app/ffprobe.exe
+app/ffplay.exe
+
+# Temp audio / uploads / dynamic files
+app/temp_*.webm
+app/temp.webm
+app/static/voice_*.mp3
+app/static/talk_*.mp3
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Datasets - Ignore image files and large directories, but keep configs and lists
+data/pest_detection/classification/
+data/plant_disease/
+data/plant_disease_split/
+data/**/*.jpg
+data/**/*.png
+data/**/*.jpeg
+data/**/*.zip
+data/**/*.tar.gz
+
+# Temporary files
+*.tmp
+
+# Ignore training plots and batch images in models
+models/**/*.jpg
+models/**/*.png
+models/**/*.jpeg
+
+# Environment Variables
+.env
+.env.*

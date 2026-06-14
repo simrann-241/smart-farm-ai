@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+   <title>🚜 Smart Farm AI — SATELLITE EDITION v2.0</title>
+   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Outfit:wght@300;400;600;800&display=swap?v=2" rel="stylesheet"/>
+  <style>
+    :root{ --primary:#064e3b; --accent:#b45309; --earth:#451a03; --glass: rgba(255, 255, 255, 0.92); }
+    *{box-sizing:border-box; margin:0; padding:0; font-family:'Outfit', sans-serif;}
+    body{ background-image: url('/static/main_bg.png'); background-attachment: fixed; background-size: cover; background-position: center; min-height:100vh; }
+    header{ background: rgba(6, 78, 59, 0.9); backdrop-filter: blur(15px); color:#fdfcf0; padding:1.5rem 4rem; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:1000; border-bottom: 4px solid var(--accent); }
+    main{ padding:3rem 4rem; display:grid; gap:2.5rem; grid-template-columns: repeat(3, 1fr); }
+    .card{ background: var(--glass); backdrop-filter: blur(12px); border-radius:2rem; overflow:hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); transition: 0.3s ease; display:flex; flex-direction:column; }
+    .card:hover{ transform: translateY(-10px); }
+    .card-img{ height:180px; width:100%; object-fit:cover; border-bottom: 5px solid var(--accent); }
+    .card-body{ padding:1.8rem; flex-grow:1; display:flex; flex-direction:column; }
+    .card-title{ font-family:'Merriweather', serif; font-size:1.4rem; color:var(--primary); margin-bottom:0.3rem;}
+    .card-hindi{ font-size:0.85rem; color:var(--accent); font-weight:700; display:block; margin-bottom:1rem; opacity:0.8; }
+    .dropzone{ background:rgba(0,0,0,0.03); border: 2px dashed rgba(0,0,0,0.1); border-radius:1rem; padding:1.2rem; text-align:center; font-size:0.8rem; margin-bottom:1rem; cursor:pointer; }
+    .btn{ width:100%; padding:1rem; border-radius:1.2rem; border:none; color:white; font-weight:700; cursor:pointer; font-size:0.9rem; background: var(--primary); }
+    .result-box{ margin-top:1.5rem; padding:1.2rem; background:white; border-radius:1.2rem; border-left:6px solid var(--primary); display:none; font-weight:800; color:var(--primary); box-shadow:0 10px 20px rgba(0,0,0,0.05); }
+    .card-wide{ grid-column: 1 / span 3; display:flex; flex-direction:row; min-height: 400px; background: rgba(255,255,255,0.92); }
+    .voice-left{ width:45%; position:relative; overflow:hidden; border-right: 5px solid var(--accent); }
+    .voice-left img{ width:100%; height:100%; object-fit:cover; }
+    .voice-right{ width:55%; padding:3rem; display:flex; flex-direction:column; justify-content:center; }
+    .mic-btn{ width:100px; height:100px; border-radius:50%; border:none; background:var(--accent); color:white; font-size:3rem; cursor:pointer; display:block; margin-bottom:1.5rem; }
+    @keyframes pulse { 0% {scale:1} 50% {scale:1.1} 100% {scale:1} }
+    .recording{ background:#dc2626; animation: pulse 1.5s infinite; }
+  </style>
+</head>
+<body onload="updateWeather()">
+<header>
+  <h1>Smart Farm AI 🚜</h1>
+  <div style="display:flex; align-items:center; gap:2.5rem">
+    <div style="text-align:right">
+      <div id="city" style="font-size:0.75rem; font-weight:800; text-transform:uppercase; opacity:0.8; color:var(--accent)">--</div>
+      <div style="font-size:1.6rem; font-weight:900"><span id="temp">--</span>°C</div>
+    </div>
+    <div style="font-size:0.8rem; font-weight:600; opacity:0.9; border-left:1px solid rgba(255,255,255,0.2); padding-left:1.5rem">
+      <div>💧 HUM: <span id="hum">--</span>%</div>
+      <div>🍃 WIND: <span id="wind">--</span> km/h</div>
+    </div>
+    <div style="background:var(--accent); padding:0.5rem 1.2rem; border-radius:50px; font-weight:800; font-size:0.8rem">SYSTEM LIVE</div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <img src="/static/plant.png" class="card-img"/><div class="card-body"><div class="card-title">Plant Health</div><span class="card-hindi">फसल रोग पहचान</span>
+    <div class="dropzone" onclick="document.getElementById('i-p').click()"><p>UPLOAD LEAF IMAGE</p><img id="im-p" style="display:none; width:100%; border-radius:0.5rem; margin-top:5px"/></div>
+    <input type="file" id="i-p" style="display:none" onchange="preview(this, 'im-p')"/><button class="btn" onclick="run('plant', 'i-p', 'b-p', 'r-p')" id="b-p">Diagnostic Scan</button><div id="r-p" class="result-box"></div></div>
+  </div>
+
+  <div class="card">
+    <img src="/static/pest.png" class="card-img"/><div class="card-body"><div class="card-title">Pest Tracker</div><span class="card-hindi">कीट पहचान यंत्र</span>
+    <div class="dropzone" onclick="document.getElementById('i-pst').click()"><p>UPLOAD BUG IMAGE</p><img id="im-pst" style="display:none; width:100%; border-radius:0.5rem; margin-top:5px"/></div>
+    <input type="file" id="i-pst" style="display:none" onchange="preview(this, 'im-pst')"/><button class="btn" style="background:var(--accent)" onclick="run('pest', 'i-pst', 'b-pst', 'r-pst')" id="b-pst">Identify Insects</button><div id="r-pst" class="result-box" style="border-left-color:var(--accent)"></div></div>
+  </div>
+
+  <div class="card">
+    <img src="/static/irrigation.png" class="card-img"/><div class="card-body"><div class="card-title">Water Guide</div><span class="card-hindi">सिंचाई भविष्यवाणी</span>
+    <div style="margin: 0.8rem 0;"><select id="crop-select" style="width:100%; padding:0.8rem; border-radius:12px; border:2px solid #e5e7eb; font-weight:700;"><option value="Rice">Rice</option><option value="Wheat">Wheat</option><option value="Tomato">Tomato</option></select></div>
+    <div style="text-align:center; padding:1rem 0;"><div id="irr-val" style="font-size:3.5rem; font-weight:900; color:var(--primary)">-- L/m²</div><div id="irr-crop-tag" style="font-size:0.9rem; font-weight:700; color:var(--accent)">READY FOR SCAN</div></div>
+    <button class="btn" onclick="runIrr()">Sync & Forecast</button></div>
+  </div>
+
+  <div class="card card-wide">
+    <div class="voice-left"><img src="/static/voice.png"/></div>
+    <div class="voice-right"><div class="card-title">Farm Voice Assistant</div><span class="card-hindi">स्मार्ट किसान आवाज़ सहायक</span>
+    <div style="display:flex; align-items:center; gap:2rem; margin-top:20px;"><button class="mic-btn" id="m-btn" onclick="toggleMic()">🎤</button><div><div id="m-st" style="font-weight:800; color:var(--accent); font-size:1.1rem;">TAP TO SPEAK</div></div></div>
+    <div id="v-box" style="margin-top:1.5rem; padding:1.5rem; background:#fff7ed; border-radius:1.5rem; border-left:8px solid var(--accent); display:none;"></div></div>
+  </div>
+</main>
+
+<script>
+function preview(inp, imId){ const [f] = inp.files; if(f){ document.getElementById(imId).src = URL.createObjectURL(f); document.getElementById(imId).style.display = 'block'; } }
+async function updateWeather() { 
+    const res = await fetch('/weather'); 
+    const d = await res.json(); 
+    document.getElementById('temp').innerText = d.temp; 
+    document.getElementById('city').innerText = d.city; 
+    document.getElementById('hum').innerText = d.hum; 
+    document.getElementById('wind').innerText = d.wind; 
+}
+async function run(type, iId, bId, rId){
+  const btn = document.getElementById(bId); btn.innerText = "Analyzing...";
+  const fd = new FormData(); fd.append('image', document.getElementById(iId).files[0]);
+  const res = await fetch('/predict/'+type, {method:'POST', body:fd}); const data = await res.json();
+  const resDiv = document.getElementById(rId);
+  resDiv.style.display = 'block';
+  
+  let msg = (type === 'plant') ? "REPORT: " + data.predictions[0].class : "REPORT: " + data.message;
+  
+  // 🛰️ Confidence Warning System
+  if(msg.includes('Conf') && parseFloat(msg.split('Conf: ')[1]) < 50.0) {
+    resDiv.style.borderLeft = '8px solid #f59e0b'; // Warning Yellow
+    resDiv.innerText = "⚠️ UNCERTAIN: " + msg;
+  } else {
+    resDiv.style.borderLeft = (type === 'plant') ? '8px solid var(--primary)' : '8px solid var(--accent)';
+    resDiv.innerText = msg;
+  }
+  
+  btn.innerText = "Scan Complete";
+}
+async function runIrr(){ const crop = document.getElementById('crop-select').value; const res = await fetch('/predict/irrigation', {method:'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({crop: crop})}); const data = await res.json(); document.getElementById('irr-val').innerText = `${data.forecast} L/m²`; document.getElementById('irr-crop-tag').innerText = `RECOMMENDED FOR ${crop.toUpperCase()}`; }
+let mR; let aC = [];
+async function toggleMic() {
+  const btn = document.getElementById('m-btn'); if (mR && mR.state === "recording") { mR.stop(); btn.classList.remove('recording'); return; }
+  const s = await navigator.mediaDevices.getUserMedia({ audio: true }); mR = new MediaRecorder(s); aC = []; mR.ondataavailable = (e) => aC.push(e.data);
+  mR.onstop = async () => {
+    document.getElementById('m-st').innerText = "AI THINKING...";
+    const fd = new FormData(); fd.append('audio', new Blob(aC, { type: 'audio/webm' }));
+    const r = await fetch('/voice', { method: 'POST', body: fd }); const d = await r.json();
+    const box = document.getElementById('v-box'); box.innerText = `AI: ${d.answer}`; box.style.display = 'block';
+    new Audio(d.audio_url + '?v=' + Date.now()).play(); document.getElementById('m-st').innerText = "READY!";
+  };
+  mR.start(); btn.classList.add('recording'); document.getElementById('m-st').innerText = "LISTENING...";
+}
+</script>
+</body>
+</html>
